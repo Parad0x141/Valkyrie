@@ -1,17 +1,18 @@
 ﻿#include "Helpers.hpp"
 #include <filesystem>
-
+#include <iomanip>
+#include <Windows.h>
+#include <cstdint>
 #include <format>
 #include <ios>
 
 #include "PEUtils.hpp"
 #include "IntelDriver.hpp"
-#include <iomanip>
-#include <Windows.h>
 
-BOOL IsAdmin()
+
+bool IsAdmin()
 {
-    BOOL admin = FALSE;
+    BOOL admin = false;
     PSID administratorsGroup = nullptr;
     SID_IDENTIFIER_AUTHORITY ntAuthority = SECURITY_NT_AUTHORITY;
     if (AllocateAndInitializeSid(&ntAuthority, 2,
@@ -24,56 +25,46 @@ BOOL IsAdmin()
         FreeSid(administratorsGroup);
     }
 
-    return admin == TRUE;
+    return admin != false;
 }
 
 
-BOOL WriteDriverFile()
+bool WriteDriverFile()
 {
     WCHAR tempPath[MAX_PATH];
     GetTempPathW(MAX_PATH, tempPath);
-
     std::wstring driverPath = std::wstring(tempPath) + L"iqvw64e.sys";
 
-    HANDLE hFile = CreateFileW(
-        driverPath.c_str(),
-        GENERIC_WRITE,
-        0,
-        nullptr,
-        CREATE_ALWAYS,
-        FILE_ATTRIBUTE_NORMAL,
-        nullptr
-    );
-
+    HANDLE hFile = CreateFileW(driverPath.c_str(),
+        GENERIC_WRITE, 0, nullptr,
+        CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
     if (hFile == INVALID_HANDLE_VALUE)
     {
-        std::cout << "Warning: failed to create vulnerable driver file!\n";
-        return FALSE;
+        std::wcout << L"Warning: failed to create vulnerable driver file!\n";
+        return false;
     }
 
-    DWORD bytesWritten = 0;
-    BOOL isWritten = WriteFile(
-        hFile,
-        intel_driver_resource::driver,
-        sizeof(intel_driver_resource::driver),
-        &bytesWritten,
-        nullptr
-    );
+    constexpr size_t N = sizeof(intel_driver_resource::driver);
+    const uint8_t* src = intel_driver_resource::GetIntelDriverDataPtr(); // No copy, direct pointer.
+    for (size_t i = 0; i < N; ++i)
+    {
+        uint8_t k = uint8_t((0x1337BEEF >> (i & 7)) & 0xFF) ^
+            uint8_t(i * 0x9E);
+        uint8_t b = src[i] ^ k;
+        DWORD junk;
+        if (!WriteFile(hFile, &b, 1, &junk, nullptr))
+        {
+            CloseHandle(hFile);
+            return false;
+        }
+    }
 
     CloseHandle(hFile);
-
-    if (!isWritten || bytesWritten != sizeof(intel_driver_resource::driver))
-    {
-        std::cout << "Warning: failed to write driver bytes!\n";
-        return FALSE;
-    }
-
-    LOG_SUCCESS("Driver written to : " << driverPath );
-
-    return TRUE;
+    LOG_SUCCESS("Driver written to : " << driverPath);
+    return true;
 }
 
-BOOL ConfirmYesNo(const std::wstring& question)
+bool ConfirmYesNo(const std::wstring& question)
 {
     std::wcout << question << L" (y/n) : " << std::flush;
     wchar_t ans = L'n';
@@ -153,7 +144,7 @@ ULONG GetPETimeStamp(const std::wstring& path)
 }
 
 
-BOOL DeleteDriverFile()
+bool DeleteDriverFile()
 {
     WCHAR tempPath[MAX_PATH];
     GetTempPathW(MAX_PATH, tempPath);
@@ -162,12 +153,12 @@ BOOL DeleteDriverFile()
     if (DeleteFileW(driverPath.c_str()))
     {
         LOG_SUCCESS("Driver file deleted successfully.");
-        return TRUE;
+        return true;
     }
     else
     {
         std::wcerr << L"[-] Failed to delete driver. Error: " << GetLastError() << L"\n";
-        return FALSE;
+        return false;
     }
 }
 
@@ -211,3 +202,4 @@ static void RandomSleep(int minMs, int maxMs)
     std::uniform_int_distribution<int> dist(minMs, maxMs);
     Sleep(dist(rng));
 }
+

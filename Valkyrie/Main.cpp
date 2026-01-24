@@ -1,10 +1,12 @@
-﻿// Code by Cyril "Parad0x141" Bouvier - 2026  Valkyrie 
+﻿// Code by Cyril "Parad0x141" Bouvier - 2026  Valkyrie v0.4.3
 
 
 // Valkyrie is a clean and complete rewrite of KDMapper by TheCruz
 // with added stealth features & various code/features improvements by Parad0x141
 
 // Original KDMapper repo -> https://github.com/TheCruZ/kdmapper Many thanks to TheCruz for sharing his work <3
+
+#include <string>
 
 
 #include "Common.hpp"
@@ -99,8 +101,8 @@ static void MapDriver(IntelLoader& loader, StealthKit& stealthKit, ValkyrieMappe
 	LOG_INFO("Cleaning Intel driver traces...");
 	JumpLine();
 
-	// TODO : Encrypt all strings.
-	ValkStatus status = stealthKit.CleanPiDDBCache(L"iqvw64e.sys", timestamp);
+
+	ValkStatus status = stealthKit.CleanPiDDBCache(L"iqvw64e.sys", timestamp); // TODO : FFS... Uniform status return and error handling...
 	status = stealthKit.ClearCIHashTable();
 
 	stealthKit.ClearMmUnloadedDrivers();
@@ -188,7 +190,7 @@ int wmain(int argc, wchar_t* arvg[])
 
 
 	LOG_SUCCESS("All kernel offsets successfully resolved, mapper ready...");
-	Sleep(3000); // TODO Add more and randomize 
+	Sleep(3000); // TODO Add more and randomize for anti timing analysis, or loop ntquerysyteminformation until a threshold ?
 	
 	MapDriver(loader, stealthKit, mapper, args);
 

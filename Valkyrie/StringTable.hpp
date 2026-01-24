@@ -1,6 +1,8 @@
 #pragma once
 #include "XorLog.hpp"
 
+// Welcome to the string jungle !
+
 namespace StringTable
 {
 	// ---------------------------------------------------------------------------
@@ -42,10 +44,70 @@ namespace StringTable
 	// EnvProbe.cpp string
 	//----------------------------------------------------------------------------
 
-	inline constexpr auto PROBE_VMWARE = XSTR("VMwareVMware");
-	inline constexpr auto PROBE_VBOX = XSTR("VBoxVBoxVBox");
-	inline constexpr auto PROBE_KVM = XSTR("KVMKVMKVM");
-	inline constexpr auto PROBE_HYPERV = XSTR("Microsoft Hv");
+
+	inline constexpr auto PROBE_VM_HYPER = XSTR("VMwareVMware");
+	inline constexpr auto PROBE_VBOX_HYPER = XSTR("VBoxVBoxVBox");
+	inline constexpr auto PROBE_KVM_HYPER = XSTR("KVMKVMKVM");
+	inline constexpr auto PROBE_HYPERV_HYPER = XSTR("Microsoft Hv");
+
+
+	inline constexpr auto PROBE_REG_PATH = XSTR(R"_(SYSTEM\CurrentControlSet\Control\SystemInformation)_");
+	inline constexpr auto PROBE_REG_MANUFACTURER = XSTR("SystemManufacturer");
+	inline constexpr auto PROBE_REG_MODEL = XSTR("SystemProductName");
+
+	inline constexpr auto PROBE_VMWARE = XSTR("VMware");
+	inline constexpr auto PROBE_INNOTEK = XSTR("innotek");
+	inline constexpr auto PROBE_QEMU = XSTR("QEMU");
+	inline constexpr auto PROBE_XEN = XSTR("Xen");
+
+	inline constexpr auto PROBE_VBOX_MODEL = XSTR("VirtualBox");
+	inline constexpr auto PROBE_VMWARE_MODEL = XSTR("VMware Virtual Platform");
+	inline constexpr auto PROBE_VIRTUAL_MACHINE = XSTR("Virtual Machine");
+	inline constexpr auto PROBE_KVM_MODEL = XSTR("KVM");
+	inline constexpr auto PROBE_STANDARD_PC = XSTR("Standard PC");
+
+
+	inline constexpr auto PROBE_MICROSOFT = XSTR("Microsoft Corporation");
+	inline constexpr auto PROBE_MS_VM_COMBO = XSTR("Virtual Machine");
+
+
+	inline constexpr auto PROBE_OLLYDBG = XSTR("ollydbg.exe");
+	inline constexpr auto PROBE_X64DBG = XSTR("x64dbg.exe");
+	inline constexpr auto PROBE_X32DBG = XSTR("x32dbg.exe");
+	inline constexpr auto PROBE_IDAQ = XSTR("idaq.exe");
+	inline constexpr auto PROBE_IDAQ64 = XSTR("idaq64.exe");
+	inline constexpr auto PROBE_WINDBG = XSTR("windbg.exe");
+	inline constexpr auto PROBE_DBGVIEW = XSTR("dbgview.exe");
+	inline constexpr auto PROBE_PROCEXP = XSTR("procexp.exe");
+	inline constexpr auto PROBE_PROCEXP64 = XSTR("procexp64.exe");
+	inline constexpr auto PROBE_CHEATENGINE = XSTR("cheatengine.exe");
+	inline constexpr auto PROBE_SCYLLA = XSTR("scylla.exe");
+	inline constexpr auto PROBE_SCYLLA_X64 = XSTR("scylla_x64.exe");
+	inline constexpr auto PROBE_SCYLLA_X86 = XSTR("scylla_x86.exe");
+	inline constexpr auto PROBE_IMMUNITY = XSTR("IMMUNITYDEBUGGER.EXE");
+	inline constexpr auto PROBE_WIRESHARK = XSTR("Wireshark.exe");
+	inline constexpr auto PROBE_DUMPCAP = XSTR("dumpcap.exe");
+	inline constexpr auto PROBE_HOOKEXPLORER = XSTR("HookExplorer.exe");
+	inline constexpr auto PROBE_IMPORTREC = XSTR("ImportREC.exe");
+	inline constexpr auto PROBE_PETOOLS = XSTR("PETools.exe");
+	inline constexpr auto PROBE_LORDPE = XSTR("LordPE.exe");
+	inline constexpr auto PROBE_SYSINSPECTOR = XSTR("SysInspector.exe");
+	inline constexpr auto PROBE_PROCMON = XSTR("procmon.exe");
+	inline constexpr auto PROBE_TCPVIEW = XSTR("tcpview.exe");
+	inline constexpr auto PROBE_AUTORUNS = XSTR("autoruns.exe");
+	inline constexpr auto PROBE_AUTORUNSC = XSTR("autorunsc.exe");
+	inline constexpr auto PROBE_FILEMON = XSTR("filemon.exe");
+	inline constexpr auto PROBE_REGMON = XSTR("regmon.exe");
+	inline constexpr auto PROBE_IDA = XSTR("ida.exe");
+	inline constexpr auto PROBE_IDA64 = XSTR("ida64.exe");
+
+	inline constexpr auto PROBE_SBIE = XSTR("SbieDll.dll");
+	inline constexpr auto PROBE_API_LOG = XSTR("api_log.dll");
+	inline constexpr auto PROBE_DIR_WATCH = XSTR("dir_watch.dll");
+
+	inline constexpr auto PROBE_REG_PATH_INSTALL = XSTR(R"_(SOFTWARE\Microsoft\Windows NT\CurrentVersion)_");
+	inline constexpr auto PROBE_REG_INSTALL = XSTR("InstallDate");
+
 
 
 } // namespace StringTable

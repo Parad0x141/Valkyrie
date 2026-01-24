@@ -7,10 +7,10 @@
 
 
 
-BOOL IsAdmin();
-BOOL WriteDriverFile();
-BOOL DeleteDriverFile();
-BOOL ConfirmYesNo(const std::wstring& question);
+bool IsAdmin();
+bool WriteDriverFile();
+bool DeleteDriverFile();
+bool ConfirmYesNo(const std::wstring& question);
 
 PVOID GetNtdllFuncPtr(const char* functioName);
 VOID EnumerateSyscalls();

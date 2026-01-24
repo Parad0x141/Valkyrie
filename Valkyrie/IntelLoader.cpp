@@ -676,7 +676,7 @@ PVOID IntelLoader::ResolveRelativeAddress(PVOID Instruction, ULONG OffsetOffset,
 
 	PVOID resolvedAddress = (PVOID)(Instr + InstructionSize + RipOffset);
 
-	LOG_SUCCESS_HEX("Resolved address : ", resolvedAddress);
+	// LOG_SUCCESS_HEX("Resolved address : ", resolvedAddress);
 	return resolvedAddress;
 }
 

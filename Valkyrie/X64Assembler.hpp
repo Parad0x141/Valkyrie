@@ -6,16 +6,6 @@
 // in x64 MSVC builds by generating shellcode at runtime :)).
 
 
-// For now error handling is reeeaaallly minimal.
-// Will improve that later, but for now, NO OVERFLOW CHECKS, NO (very fews) VALIDATIONS, NO SHELLCODE ANALYSIS,NO DEBUGGING TOOLS.
-// Better know what you are doing when using it, you have been warned :))
-
-// NO SSE/AVX instructions for now. Might be added later.
-
-// Feel free to extend, use, abuse, modify, copy, share, etc this code as you wish.
-
-// Note that some high level func are broken atm, this lib is a WIP.
-
 /*
  * MICROSOFT X64 CALLING CONVENTION
  * ================================
