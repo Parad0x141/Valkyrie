@@ -1,4 +1,4 @@
-﻿// Code by Cyril "Parad0x141" Bouvier - 2026  Valkyrie v0.4.2
+﻿// Code by Cyril "Parad0x141" Bouvier - 2026  Valkyrie 
 
 
 // Valkyrie is a clean and complete rewrite of KDMapper by TheCruz
